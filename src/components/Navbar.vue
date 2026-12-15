@@ -1,5 +1,8 @@
 <script setup>
 import { RouterLink } from 'vue-router'
+import { useFantasyStore } from '../stores/fantasy'
+
+const store = useFantasyStore()
 </script>
 
 <template>
@@ -10,6 +13,10 @@ import { RouterLink } from 'vue-router'
       <RouterLink to="/players">Hráči</RouterLink>
       <RouterLink to="/fantasy">Moja zostava</RouterLink>
     </nav>
+    <div class="status">
+      <span>Hráči: <strong>{{ store.myTeam.length }}/{{ store.maxPlayers }}</strong></span>
+      <span>Rozpočet: <strong>{{ store.remainingBudget }}M</strong></span>
+    </div>
   </header>
 </template>
 
@@ -21,6 +28,8 @@ import { RouterLink } from 'vue-router'
   padding: 16px 32px;
   background-color: #161b22;
   border-bottom: 2px solid #ff6b00;
+  flex-wrap: wrap;
+  gap: 16px;
 }
 
 .logo {
@@ -42,5 +51,16 @@ import { RouterLink } from 'vue-router'
 
 .links a.router-link-active {
   color: #ff6b00;
+}
+
+.status {
+  display: flex;
+  gap: 16px;
+  font-size: 14px;
+  color: #8b949e;
+}
+
+.status strong {
+  color: #3fb950;
 }
 </style>
