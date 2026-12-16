@@ -1,4 +1,5 @@
 <script setup>
+// Aktuálne hodnoty filtrov a zoznam všetkých tímov prijaté z PlayersView
 defineProps({
   search: String,
   position: String,
@@ -6,11 +7,13 @@ defineProps({
   teams: Array
 })
 
+// Udalosti pre obojsmerné prepojenie (v-model) s rodičovským komponentom
 const emit = defineEmits(['update:search', 'update:position', 'update:team'])
 </script>
 
 <template>
   <div class="filters">
+    <!-- Vyhľadávanie podľa mena hráča -->
     <input
       type="text"
       placeholder="Hľadať hráča..."
@@ -18,6 +21,7 @@ const emit = defineEmits(['update:search', 'update:position', 'update:team'])
       @input="emit('update:search', $event.target.value)"
     />
 
+    <!-- Filtrovanie podľa basketbalovej pozície -->
     <select
       :value="position"
       @change="emit('update:position', $event.target.value)"
@@ -30,6 +34,7 @@ const emit = defineEmits(['update:search', 'update:position', 'update:team'])
       <option value="C">C</option>
     </select>
 
+    <!-- Filtrovanie podľa klubu (možnosti sa generujú automaticky cez v-for) -->
     <select
       :value="team"
       @change="emit('update:team', $event.target.value)"

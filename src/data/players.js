@@ -1,3 +1,4 @@
+// Lokálne dáta hráčov EuroLeague (ID, meno, tím, pozícia, cena a sezónne štatistiky)
 export const players = [
   { id: 1, name: 'Kendrick Nunn', team: 'Panathinaikos', position: 'SG', price: 22, ppg: 18.5, rpg: 3.1, apg: 3.6, pir: 19.2 },
   { id: 2, name: 'Sasha Vezenkov', team: 'Olympiakos', position: 'PF', price: 24, ppg: 19.2, rpg: 6.8, apg: 1.8, pir: 23.4 },

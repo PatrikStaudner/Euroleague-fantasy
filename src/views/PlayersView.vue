@@ -7,14 +7,17 @@ import PlayerFilter from '../components/PlayerFilter.vue'
 
 const store = useFantasyStore()
 
+// Reaktívne premenné pre vyhľadávanie a roletky filtra
 const search = ref('')
 const selectedPosition = ref('')
 const selectedTeam = ref('')
 
+// Vytvorí zoradený zoznam unikátnych tímov (Set odstráni duplicity)
 const teams = computed(() => {
   return [...new Set(players.map((p) => p.team))].sort()
 })
 
+// Automaticky prefiltruje hráčov podľa všetkých troch podmienok naraz
 const filteredPlayers = computed(() => {
   return players.filter((player) => {
     const matchesSearch = player.name.toLowerCase().includes(search.value.toLowerCase())
@@ -29,6 +32,7 @@ const filteredPlayers = computed(() => {
   <div class="page">
     <h1>Zoznam hráčov</h1>
 
+    <!-- Obojsmerné napojenie filtra na lokálne premenné cez v-model -->
     <PlayerFilter
       v-model:search="search"
       v-model:position="selectedPosition"
@@ -36,6 +40,7 @@ const filteredPlayers = computed(() => {
       :teams="teams"
     />
 
+    <!-- Vykreslenie kariet vyfiltrovaných hráčov -->
     <div class="grid">
       <PlayerCard
         v-for="player in filteredPlayers"
@@ -52,6 +57,7 @@ const filteredPlayers = computed(() => {
 </template>
 
 <style scoped>
+/* Responzívna mriežka kariet */
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));

@@ -1,4 +1,7 @@
 <script setup>
+import { RouterLink } from 'vue-router'
+
+// Dáta a stavy, ktoré karta prijíma od rodiča (PlayersView alebo FantasyView)
 defineProps({
   player: {
     type: Object,
@@ -18,6 +21,7 @@ defineProps({
   }
 })
 
+// Udalosti, ktoré karta posiela naspäť rodičovi po kliknutí na tlačidlo
 const emit = defineEmits(['add', 'remove'])
 </script>
 
@@ -28,7 +32,8 @@ const emit = defineEmits(['add', 'remove'])
       <span class="price">{{ player.price }}M</span>
     </div>
 
-    <h3 class="name">{{ player.name }}</h3>
+    <!-- Kliknutie na meno otvorí dynamickú stránku s detailom hráča -->
+    <RouterLink :to="'/player/' + player.id" class="name">{{ player.name }}</RouterLink>
     <p class="team">{{ player.team }}</p>
 
     <div class="stats">
@@ -38,6 +43,7 @@ const emit = defineEmits(['add', 'remove'])
       <div><strong>{{ player.pir }}</strong><span>PIR</span></div>
     </div>
 
+    <!-- Podmienené tlačidlo: ak je hráč v tíme, dá sa odobrať; inak pridať -->
     <div class="actions">
       <button
         v-if="inTeam"
@@ -93,6 +99,8 @@ const emit = defineEmits(['add', 'remove'])
 .name {
   font-size: 18px;
   color: #e6edf3;
+  text-decoration: none;
+  font-weight: bold;
 }
 
 .team {

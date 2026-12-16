@@ -4,13 +4,16 @@ import Navbar from './components/Navbar.vue'
 </script>
 
 <template>
+  <!-- Horná navigácia sa zobrazuje stále na každej podstránke -->
   <Navbar />
   <main class="container">
+    <!-- RouterView dynamicky vykresľuje aktuálnu podstránku podľa URL -->
     <RouterView />
   </main>
 </template>
 
 <style>
+/* Globálny reset a tmavá téma pre celú aplikáciu */
 * {
   box-sizing: border-box;
   margin: 0;

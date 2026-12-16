@@ -6,6 +6,8 @@ import vueDevTools from 'vite-plugin-vue-devtools'
 
 // https://vite.dev/config/
 export default defineConfig({
+  // Relatívna cesta zabezpečí správne načítanie CSS a JS na GitHub Pages
+  base: './',
   plugins: [
     vue(),
     vueDevTools(),
